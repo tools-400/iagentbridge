@@ -56,9 +56,13 @@ document.write('\<ul id="treemenu" class="treeview">\
     <ul>\
       <li><a href="../html/reference/tools.html" target="content" style="text-decoration:none">Tools</a>\
       <ul>\
+        <li><a href="../html/reference/clean_projects.html" target="content" style="text-decoration:none">clean_projects</a></li>\
         <li><a href="../html/reference/clean_up.html" target="content" style="text-decoration:none">clean_up</a></li>\
+        <li><a href="../html/reference/close_projects.html" target="content" style="text-decoration:none">close_projects</a></li>\
+        <li><a href="../html/reference/format_java.html" target="content" style="text-decoration:none">format_java</a></li>\
         <li><a href="../html/reference/get_problems.html" target="content" style="text-decoration:none">get_problems</a></li>\
         <li><a href="../html/reference/import_projects.html" target="content" style="text-decoration:none">import_projects</a></li>\
+        <li><a href="../html/reference/open_projects.html" target="content" style="text-decoration:none">open_projects</a></li>\
         <li><a href="../html/reference/run_tests.html" target="content" style="text-decoration:none">run_tests</a></li>\
         <li><a href="../html/reference/workspace_info.html" target="content" style="text-decoration:none">workspace_info</a></li>\
       </ul>\
@@ -78,6 +82,7 @@ document.write('\<ul id="treemenu" class="treeview">\
           <li><a href="../html/reference/ui_type.html" target="content" style="text-decoration:none">ui_type</a></li>\
           <li><a href="../html/reference/ui_select.html" target="content" style="text-decoration:none">ui_select</a></li>\
           <li><a href="../html/reference/ui_check.html" target="content" style="text-decoration:none">ui_check</a></li>\
+          <li><a href="../html/reference/ui_resize.html" target="content" style="text-decoration:none">ui_resize</a></li>\
           <li><a href="../html/reference/ui_menu.html" target="content" style="text-decoration:none">ui_menu</a></li>\
           <li><a href="../html/reference/ui_key.html" target="content" style="text-decoration:none">ui_key</a></li>\
           <li><a href="../html/reference/ui_command.html" target="content" style="text-decoration:none">ui_command</a></li>\

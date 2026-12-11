@@ -27,9 +27,9 @@ dialog.</p>
 
 <h2>1. Creating a Launch Configuration for Images</h2>
 
-<p>Images are made in a test instance of their own, whose workspace is cleared at every start.
-So every image begins in the same state, e.g. a dialog of the preferences without the page that
-it showed last.</p>
+<p>Images are made in a test instance of their own, whose workspace is cleared at every start, so
+that no run takes over the state of an earlier one (see <a href="#same">The Same Image at Every
+Run</a>).</p>
 
 <ol>
    <li>Select <i>Run &gt; Run Configurations...</i>, select the configuration
@@ -67,7 +67,7 @@ same way.</p>
 <ul>
    <li><code>file</code> writes the image in full size to the file.</li>
    <li><code>width</code> and <code>height</code> set the size of the window before the image, so
-      that every image has the same size.</li>
+      that every image has the same size. With <code>file</code> they are required.</li>
    <li><code>mark</code> draws a frame around the text of the field, with <code>area:
       control</code> around the whole field: red, 2 pixels wide, with the radius 10 and 3 pixels
       space. You set these values in the RDi you work in, under
@@ -89,10 +89,42 @@ and the DPI of the screen.</p>
 <div class="note"><b>Note:</b> Image scripts are not shipped. Do not add the folder
 <code>image-scripts</code> to <code>bin.includes</code> of the <code>build.properties</code>.</div>
 
-<h2 id="size">3. Changing the Size of an Image</h2>
+<h2 id="choose">3. Choosing the Size</h2>
+
+<p>An image is as small as possible and as large as necessary:</p>
+
+<ul>
+   <li>Nothing must be scrolled: No tab is hidden, no control is cut off, no label or button is
+      shortened. Multi-line fields may wrap their text.</li>
+   <li>After the last tab of a dialog with tabs, 80 pixels remain to the right edge of the tab
+      folder, more only if something would have to be scrolled otherwise.</li>
+   <li>Images of the same dialog have the same size.</li>
+</ul>
+
+<p>The agent does not check this by eye: For every image with <code>file</code>,
+<code>ui_screenshot</code> names what must be scrolled or is cut off and, with tabs, the width that
+leaves 80 pixels after the last tab, e.g.:</p>
+
+<pre><code>The last tab of ctabfolder [w134] ends 246 px before the edge of its folder instead of 80:
+width 915 gives 89 (checked).</code></pre>
+
+<p>The agent then takes the image again with the width named, until no hint hides anything. You
+set the space under <i>Window &gt; Preferences &gt; iAgentBridge &gt; UI tools</i> in the group
+<i>Images</i>. All hints are listed in <a href="../reference/ui_screenshot.html#size">Size
+Hints</a>.</p>
+
+<p>If a sash divides the dialog, e.g. between the tree and the tabs of <i>Run Configurations</i>, a
+narrow area soon gets a scroll bar. Then the agent moves the sash with
+<a href="../reference/ui_resize.html"><code>ui_resize</code></a> before the image. The image script
+records the weights of the SashForm, not the pixels: the split is the same at every size of the
+window, and <code>width</code> and <code>height</code> of <code>ui_screenshot</code> decide the
+pixels afterwards. A dialog like <i>Run Configurations</i> stores the weights, when it closes; the
+script therefore sets them back at its end.</p>
+
+<h2 id="size">4. Changing the Size of an Image</h2>
 
 <p>If an image shows too much or too little, e.g. because the page has grown and a field is only
-partly visible, write:</p>
+partly visible, write, as described in <a href="#choose">Choosing the Size</a>:</p>
 
 <pre><code>The image html/images/preferences.png of "My Plug-in Help" is too small. In the image script,
 change the size to 900 x 700 pixels and renew the image in the test instance
@@ -107,18 +139,46 @@ widgets and not their position.</p>
 not fit on the screen or is below the minimum size of the window, the tool writes no
 image and names the reason.</p>
 
-<h2>4. Renewing the Images after a Change</h2>
+<h2>5. Renewing the Images after a Change</h2>
 
 <p>If you have changed the dialog, write:</p>
 
 <pre><code>In the test instance "My Plug-in Images 9.8 (en)", renew the images of the image scripts of
 "My Plug-in Help".</code></pre>
 
-<p>The agent plays the image scripts with
+<p>The agent starts the test instance afresh, plays the image scripts with
 <a href="../reference/ui_replay.html"><code>ui_replay</code></a> and <code>screenshots: true</code>,
 and every script writes its images again. An image is the same byte by byte with
 every run, even if the test instance lies behind other windows.
 That is why <code>git status</code> shows only the images that have really changed.</p>
+
+<h2 id="same">6. The Same Image at Every Run</h2>
+
+<p>An image shall be the same, whether its script runs alone, in the folder or after any other
+script. <code>ui_replay</code> helps with it: With <code>screenshots</code> its isolation resets
+remembered states before every script and names the objects that a script left behind (see
+<a href="../reference/ui_replay.html#isolation">Isolation</a>), and <code>screenshots:
+"check"</code> compares every image with its file, without writing it (see
+<a href="../reference/ui_replay.html#check">Checking the Images</a>). The rest are rules for you and
+the agent:</p>
+
+<ol>
+   <li>Start the test instance <i>Images</i> afresh before every run.</li>
+   <li>The script chooses every page, tab, node and selection that the image shows.</li>
+   <li>Leave nothing behind outside of the test instance, e.g. on the IBM i or in files outside of
+      the workspace.</li>
+   <li>Do not cover anything that the user interface really shows.</li>
+   <li><code>"isolation": false</code> (in the JUnit runner
+      <code>-Diagentbridge.uiScripts.isolation=false</code>) only as a way out and for a
+      diagnosis.</li>
+   <li>In the launch configuration <i>Images</i> only a bundle whose lazy activation changes an
+      image gets <i>Auto-Start</i> = <code>true</code> on the tab <i>Plug-ins</i>, e.g.
+      <code>org.eclipse.ltk.ui.refactoring</code> in the launch configurations of iAgentBridge.
+      All others stay on <i>default</i>, and <i>Default Auto-Start</i> stays <code>false</code>:
+      with it RDi 9.8 hangs at the start. The check finds such a bundle: an image that looks
+      different after another script than after a fresh start. This holds for every launch
+      configuration that writes images, also for the one of the JUnit runner.</li>
+</ol>
 
 <h2>Pitfalls</h2>
 
@@ -162,7 +222,7 @@ the next change of the dialog the agent renews all images with one request.</p>
 <div id="copyright">
 <hr />
 <div class="copyright">
-Version: 1.1.0.r - Copyright: 2026, Tools/400.
+Version: 1.2.0.r - Copyright: 2026, Tools/400.
 </div>
 </div>
 
