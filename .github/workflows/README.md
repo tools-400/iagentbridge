@@ -2,11 +2,10 @@
 
 ## release.yml — Release-Veröffentlichung
 
-Veröffentlicht bei einem Release-Build die folgende Datei als Asset eines GitHub Release:
+Veröffentlicht bei einem Release-Build die folgenden Dateien als Assets eines GitHub Release:
 
+- `docs/files/iAgentBridge for RDi.pdf`
 - `docs/files/rdi8.0/iAgentBridge for RDi <RDi-Version>+ (v<VERSION> Update Site).zip`
-
-iAgentBridge hat kein Handbuch (`build.project.doc.enable=false`), deshalb wird — anders als bei den übrigen Produkten — keine PDF veröffentlicht.
 
 ### Trigger
 
@@ -21,8 +20,10 @@ Beta-Versionen (`v1.0.0.b001` usw.) werden bewusst ignoriert. Ihre ZIPs liegen u
 1. **Checkout** des Repos mit allen Commits und Tags.
 2. **Release bestimmen**: aus dem gepushten Tag oder aus dem Namen des ZIPs in `docs/files/rdi8.0/`. Existiert der Tag auf GitHub schon, endet der Workflow ohne Änderung.
 3. **Tag anlegen** (nur beim Push auf `main` und beim manuellen Start ohne `dry_run`): annotiert, Nachricht `Tag v<VERSION>.`, Tagger `github-actions[bot]`. Tag und Release entstehen im selben Lauf, weil ein mit `GITHUB_TOKEN` angelegter Tag keinen weiteren Workflow auslöst.
-4. **Assets validieren** auf dem Stand des Tags: Im Verzeichnis `docs/files/rdi8.0/` muss genau ein ZIP existieren, dessen Name auf `(v<VERSION> Update Site).zip` endet. Bei 0 oder mehreren Treffern bricht der Workflow mit klarer Fehlermeldung ab.
-5. **GitHub Release erstellen** mit Titel `iAgentBridge v<VERSION>` und dem ZIP als Asset (`softprops/action-gh-release`).
+4. **Assets validieren** auf dem Stand des Tags:
+   - Die PDF muss unter `docs/files/iAgentBridge for RDi.pdf` existieren.
+   - Im Verzeichnis `docs/files/rdi8.0/` muss genau ein ZIP existieren, dessen Name auf `(v<VERSION> Update Site).zip` endet. Bei 0 oder mehreren Treffern bricht der Workflow mit klarer Fehlermeldung ab.
+5. **GitHub Release erstellen** mit Titel `iAgentBridge v<VERSION>` und beiden Dateien als Assets (`softprops/action-gh-release`).
 
 ### Veröffentlichen
 
