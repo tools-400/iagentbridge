@@ -71,6 +71,7 @@ document.write('\<ul id="treemenu" class="treeview">\
       </li>\
       <li><a href="../html/reference/ui_tools.html" target="content" style="text-decoration:none">UI Tools</a>\
       <ul>\
+        <li><a href="../html/reference/ui_guide.html" target="content" style="text-decoration:none">ui_guide</a></li>\
         <li><a href="../html/reference/read.html" target="content" style="text-decoration:none">Reading</a>\
         <ul>\
           <li><a href="../html/reference/ui_snapshot.html" target="content" style="text-decoration:none">ui_snapshot</a></li>\
