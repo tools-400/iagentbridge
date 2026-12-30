@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Test Instance</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Test Instance<span class="feat feat-ui" title="Belongs to the feature iAgentBridge UI"><span class="env-long">Feature iAgentBridge UI:</span></span></h1>
+
+<p class="shortdesc">These tools start, monitor and end the test instance.</p>
+
+<p><code>list_launches</code>, <code>start_launch</code>, <code>stop_launch</code> and <code>check_launch</code> run in the RDi you work in, <code>ui_close</code> runs in the test instance. The badges on the pages of the tools show it.</p>
+
+<table>
+   <tr><th>Tool</th><th>Content</th></tr>
+   <tr><td><a href="list_launches.html"><code>list_launches</code></a></td><td>Lists the running launches of the type <i>Eclipse Application</i> and <i>JUnit Plug-in Test</i> and the launch configurations that <a href="start_launch.html"><code>start_launch</code></a> can start.</td></tr>
+   <tr><td><a href="start_launch.html"><code>start_launch</code></a></td><td>Starts a launch configuration of the type <i>Eclipse Application</i> or <i>JUnit Plug-in Test</i> as it is saved, without a build and without a dialog.</td></tr>
+   <tr><td><a href="stop_launch.html"><code>stop_launch</code></a></td><td>Ends a launch that <a href="start_launch.html"><code>start_launch</code></a> or you have started.</td></tr>
+   <tr><td><a href="check_launch.html"><code>check_launch</code></a></td><td>Checks launch configurations before <a href="start_launch.html"><code>start_launch</code></a> or <a href="run_tests.html"><code>run_tests</code></a> starts them: names, ports, the arguments of the UI tools, the selected plug-ins and the Java of the JRE.</td></tr>
+   <tr><td><a href="ui_close.html"><code>ui_close</code></a></td><td>Closes the workbench of the test instance without asking.</td></tr>
+</table>
+
+<h2>Several Test Instances</h2>
+
+<p>Test instances of different plug-ins can run at the same time, e.g. when two sessions change two
+plug-ins. Of one plug-in only one runs at a time, because all of them load its classes from the
+workspace: A build would change them under the running one.</p>
+
+<ul>
+   <li>Two <i>Eclipse Applications</i> belong to the same plug-in if their <code>.launch</code> files
+      are in the same project or if they have the same port. So save the launch configurations of a
+      plug-in with <i>Shared file</i> on the tab <i>Common</i> in a project of the plug-in, and give
+      every plug-in a port of its own with <code>-Diagentbridge.port</code>.</li>
+   <li><i>JUnit Plug-in Tests</i> run also next to a test instance of the same plug-in.</li>
+   <li>Launches that you start yourself are not checked. If two of them have the same port, only the
+      first one has a server, and the UI tools refuse to work with either.</li>
+   <li>Test instances can share plug-ins of the workspace, e.g. iSphere. If you build such a plug-in,
+      restart the test instances that load it.</li>
+</ul>
+
+<div id="copyright">
+<hr />
+<div class="copyright">
+Version: 1.4.3.b001 - Copyright: 2026, Tools/400.
+</div>
+</div>
+
+</body>
+</html>
