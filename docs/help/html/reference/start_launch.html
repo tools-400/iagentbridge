@@ -39,7 +39,9 @@
       renew. It leaves a configuration area of your own as it is.</li>
    <li>It turns off the validation of the plug-ins by PDE at the launch, because it would open a
       dialog. That is why a plug-in that cannot be resolved is missing in the test instance
-      without a dialog.</li>
+      without a dialog. For a test instance with the UI tools the tool asks
+      <a href="ui_bundles.html"><code>ui_bundles</code></a> after the start and names the bundles
+      that did not resolve right after the first sentence of its result.</li>
    <li>The tool makes these three changes only in a copy of the launch configuration in memory. The
       saved launch configuration stays unchanged.</li>
    <li>With <code>-Diagentbridge.port</code> in the VM arguments (also with a variable) it waits
@@ -98,6 +100,10 @@ Preferences &gt; Run/Debug &gt; Launching</i> is set to <i>Prompt</i>.</p>
    <tr><th>Message</th><th>Cause and remedy</th></tr>
    <tr><td><code>There is no launch configuration "...". list_launches lists them.</code></td><td>there
       is no launch configuration of this name</td></tr>
+   <tr><td><code>2 launch configurations are named "...": ... It is not clear, which one is
+      meant. ...</code></td><td>several configurations have this name, e.g. those of the launch
+      projects of two versions of RDi in one workspace; close the projects of the ones that are not
+      needed, or rename one</td></tr>
    <tr><td><code>... is a launch configuration of the type ...</code></td><td>the tool starts only
       <i>Eclipse Applications</i> and <i>JUnit Plug-in Tests</i></td></tr>
    <tr><td><code>... asks for a value at the start ...</code>, <code>... asks, whether its workspace
@@ -145,7 +151,7 @@ Preferences &gt; Run/Debug &gt; Launching</i> is set to <i>Prompt</i>.</p>
 <div id="copyright">
 <hr />
 <div class="copyright">
-Version: 1.4.2.r - Copyright: 2026, Tools/400.
+Version: 1.4.3.r - Copyright: 2026, Tools/400.
 </div>
 </div>
 

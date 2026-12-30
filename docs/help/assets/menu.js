@@ -77,6 +77,7 @@ document.write('\<ul id="treemenu" class="treeview">\
           <li><a href="../html/reference/ui_snapshot.html" target="content" style="text-decoration:none">ui_snapshot</a></li>\
           <li><a href="../html/reference/ui_screenshot.html" target="content" style="text-decoration:none">ui_screenshot</a></li>\
           <li><a href="../html/reference/ui_error_log.html" target="content" style="text-decoration:none">ui_error_log</a></li>\
+          <li><a href="../html/reference/ui_bundles.html" target="content" style="text-decoration:none">ui_bundles</a></li>\
         </ul>\
         </li>\
         <li><a href="../html/reference/actions.html" target="content" style="text-decoration:none">Actions</a>\
@@ -105,6 +106,7 @@ document.write('\<ul id="treemenu" class="treeview">\
           <li><a href="../html/reference/list_launches.html" target="content" style="text-decoration:none">list_launches</a></li>\
           <li><a href="../html/reference/start_launch.html" target="content" style="text-decoration:none">start_launch</a></li>\
           <li><a href="../html/reference/stop_launch.html" target="content" style="text-decoration:none">stop_launch</a></li>\
+          <li><a href="../html/reference/check_launch.html" target="content" style="text-decoration:none">check_launch</a></li>\
           <li><a href="../html/reference/ui_close.html" target="content" style="text-decoration:none">ui_close</a></li>\
         </ul>\
         </li>\
