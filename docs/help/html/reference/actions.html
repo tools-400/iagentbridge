@@ -36,6 +36,8 @@ what applies to all actions.</p>
    <tr><td><a href="ui_wait.html"><code>ui_wait</code></a></td><td>waits for a shell, a text, the end of a shell or
       of a widget or the end of all jobs</td></tr>
    <tr><td><a href="ui_lpex.html"><code>ui_lpex</code></a></td><td>reads lines of the LPEX editor or inserts text</td></tr>
+   <tr><td><a href="ui_file_dialog.html"><code>ui_file_dialog</code></a></td><td>prepares the answer for the next
+      file or directory dialog of Windows, which then does not open</td></tr>
 </table>
 
 <h2>Before the Action</h2>
@@ -71,6 +73,12 @@ names the number of the action in the journal, e.g. <code>journal #12</code>. Th
 snapshot of the active shell. With the argument <code>snapshot: false</code> it is left out.
 <a href="ui_lpex.html"><code>ui_lpex</code></a> returns it only with <code>snapshot: true</code> and
 names a number in the journal only if it sets the cursor or inserts text.</p>
+
+<p>If the action opened a file or directory dialog of Windows, that took an answer of
+<a href="ui_file_dialog.html"><code>ui_file_dialog</code></a>, a line after the text of the action
+names what the dialog asked and the answer. Without a snapshot, lines
+<code>prepared dialog answer: ...</code> name the answers that are still prepared. A dialog of the
+other kind is cancelled, and the action fails.</p>
 
 <p><a href="ui_wait.html"><code>ui_wait</code></a> is listed here because it occurs in the journal
 and in scripts like the actions. But it operates nothing; it waits for a condition: It has no
@@ -108,6 +116,14 @@ recognized.</p>
 the test instance is in the background. That is why you save in the LPEX editor with
 <a href="ui_key.html"><code>ui_key</code></a> and <code>Ctrl+S</code>.</p>
 
+<p>A menu entry or a tool item can be enabled, although its command is disabled, e.g.
+<i>File &gt; Export...</i>, while the view <i>Object Table</i> is the active part. RDi then only writes
+the error into its error log and does nothing else. The action reports it: <code>The command of the
+action did not run: ...</code>. If the command of an entry fails, the action reports <code>The
+command of the action failed: ...</code>. RDi 9.6 does not pass the failure of a handler on, so
+there the action reports success; check the error log with
+<a href="ui_error_log.html"><code>ui_error_log</code></a>.</p>
+
 <h2>Error Messages of All Actions</h2>
 
 <table>
@@ -120,8 +136,10 @@ the test instance is in the background. That is why you save in the LPEX editor 
    <tr><td><code>... is disabled. Do first, what enables it, ...</code></td><td>the widget is
       disabled, e.g. until a required field is filled in</td></tr>
    <tr><td><code>The native dialog "..." is open. It blocks the test instance, ...</code></td><td>a
-      native dialog of Windows is open, e.g. <i>Open File</i>. The UI tools cannot
-      operate it; close it by hand.</td></tr>
+      native dialog of Windows is open, e.g. <i>Open File</i> or the dialog behind <i>Browse...</i>
+      of a wizard. The UI tools cannot
+      operate it; close it by hand. Prepare the answer of the next file or directory dialog with
+      <a href="ui_file_dialog.html"><code>ui_file_dialog</code></a> before the action.</td></tr>
    <tr><td><code>A native menu is open: ... Select an item with ui_menu and 'nativeMenu': true, or
       close it with ui_key ESC and 'nativeMenu': true.</code></td><td>an action opened a native
       menu, e.g. the menu of a tab. Select an entry or close the menu first.</td></tr>
@@ -136,8 +154,19 @@ the test instance is in the background. That is why you save in the LPEX editor 
       action runs. Take a snapshot later instead of repeating it.</td></tr>
    <tr><td><code>The earlier action ... failed: ...</code></td><td>an action that had opened a
       dialog has failed after the dialog was closed</td></tr>
+   <tr><td><code>ui_file_dialog prepared the answer '...' for a ... dialog, but ... came. The dialog
+      was cancelled, ...</code></td><td>a file or directory dialog got an answer of the other kind
+      or too many files, see <a href="ui_file_dialog.html"><code>ui_file_dialog</code></a>; the action
+      that opened it fails, or, if it opened after its action, the next UI tool names it</td></tr>
    <tr><td><code>A listener of the action failed: ...</code></td><td>code of the test instance has
       thrown an exception during the action</td></tr>
+   <tr><td><code>The command of the action did not run: ...</code></td><td>the menu entry or the
+      tool item is enabled, but its command is disabled or has no handler at the moment. Select the
+      right element or activate the part that handles the command, e.g. with
+      <a href="ui_click.html"><code>ui_click</code></a> into it, then repeat the action.</td></tr>
+   <tr><td><code>The command of the action failed: ...</code></td><td>the command of the menu entry
+      or the tool item has thrown an exception; <a href="ui_error_log.html"><code>ui_error_log</code></a>
+      shows it with its stack trace</td></tr>
 </table>
 
 <p>Errors that all UI tools can report, e.g. that no test instance runs, are listed under
@@ -146,7 +175,7 @@ the test instance is in the background. That is why you save in the LPEX editor 
 <div id="copyright">
 <hr />
 <div class="copyright">
-Version: 1.4.3.r - Copyright: 2026, Tools/400.
+Version: 1.4.4.r - Copyright: 2026, Tools/400.
 </div>
 </div>
 

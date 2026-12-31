@@ -92,6 +92,7 @@ document.write('\<ul id="treemenu" class="treeview">\
           <li><a href="../html/reference/ui_command.html" target="content" style="text-decoration:none">ui_command</a></li>\
           <li><a href="../html/reference/ui_wait.html" target="content" style="text-decoration:none">ui_wait</a></li>\
           <li><a href="../html/reference/ui_lpex.html" target="content" style="text-decoration:none">ui_lpex</a></li>\
+          <li><a href="../html/reference/ui_file_dialog.html" target="content" style="text-decoration:none">ui_file_dialog</a></li>\
         </ul>\
         </li>\
         <li><a href="../html/reference/scripts.html" target="content" style="text-decoration:none">Scripts</a>\
