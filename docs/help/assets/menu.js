@@ -87,12 +87,14 @@ document.write('\<ul id="treemenu" class="treeview">\
           <li><a href="../html/reference/ui_select.html" target="content" style="text-decoration:none">ui_select</a></li>\
           <li><a href="../html/reference/ui_check.html" target="content" style="text-decoration:none">ui_check</a></li>\
           <li><a href="../html/reference/ui_resize.html" target="content" style="text-decoration:none">ui_resize</a></li>\
+          <li><a href="../html/reference/ui_drop.html" target="content" style="text-decoration:none">ui_drop</a></li>\
           <li><a href="../html/reference/ui_menu.html" target="content" style="text-decoration:none">ui_menu</a></li>\
           <li><a href="../html/reference/ui_key.html" target="content" style="text-decoration:none">ui_key</a></li>\
           <li><a href="../html/reference/ui_command.html" target="content" style="text-decoration:none">ui_command</a></li>\
           <li><a href="../html/reference/ui_wait.html" target="content" style="text-decoration:none">ui_wait</a></li>\
           <li><a href="../html/reference/ui_lpex.html" target="content" style="text-decoration:none">ui_lpex</a></li>\
           <li><a href="../html/reference/ui_file_dialog.html" target="content" style="text-decoration:none">ui_file_dialog</a></li>\
+          <li><a href="../html/reference/ui_message_box.html" target="content" style="text-decoration:none">ui_message_box</a></li>\
         </ul>\
         </li>\
         <li><a href="../html/reference/scripts.html" target="content" style="text-decoration:none">Scripts</a>\
